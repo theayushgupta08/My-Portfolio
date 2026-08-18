@@ -24,7 +24,7 @@ const ChatMessage = ({ chat }) => {
                   ? `bg-glass-surface border ${chat.isError ? "border-red-500/30 text-red-400 bg-red-500/10" : "border-glass-border text-secondary"} rounded-tl-sm`
                   : "bg-gradient-to-r from-accent-purple to-accent-cyan text-white border-transparent rounded-tr-sm"
             }`}>
-                {isTyping ? <TypingIndicator /> : <p className="whitespace-pre-line">{chat.text}</p>}
+                {isTyping ? <TypingIndicator /> : <p className="whitespace-pre-line break-words break-all">{chat.text}</p>}
             </div>
         </div>
     );

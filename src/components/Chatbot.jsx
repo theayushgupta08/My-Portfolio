@@ -3,7 +3,7 @@ import { MessageSquare, X, ChevronDown, Bot } from "lucide-react";
 import ChatForm from "./componentsChatbot/ChatForm";
 import ChatMessage from "./componentsChatbot/ChatMessage";
 import { mydata } from "./componentsChatbot/mydata";
-import { getResponse } from "./componentsChatbot/chatbotLogic";
+import { generateAIResponse } from "./componentsChatbot/chatbotLogic";
 import { AnimatePresence, motion } from "framer-motion";
 
 const Chatbot = () => {
@@ -11,7 +11,7 @@ const Chatbot = () => {
   const [showChatbot, setShowChatbot] = useState(false);
   const chatBodyRef = useRef();
 
-  const generateBotResponse = (history) => {
+  const generateBotResponse = async (history) => {
     const updateHistory = (text, isError = false) => {
       setChatHistory(prev => [...prev.filter(msg => msg.text !== "Typing..."), { role: "model", text, isError }]);
     }
@@ -26,15 +26,11 @@ const Chatbot = () => {
         return;
       }
 
-      const userMessage = lastUserMessage.text;
-      const botResponse = getResponse(userMessage);
-      
-      setTimeout(() => {
-        updateHistory(botResponse, false);
-      }, 300);
+      const botResponse = await generateAIResponse(history);
+      updateHistory(botResponse, false);
 
     } catch (error) {
-      updateHistory("I encountered an error. Please try again or contact directly via email.", true);
+      updateHistory(error.message || "I encountered an error connecting to the AI. Please try again or contact Ayush directly.", true);
     }
   };
 
@@ -62,7 +58,7 @@ const Chatbot = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="chatbot-popup fixed bottom-[110px] right-8 w-[350px] sm:w-[380px] h-[500px] z-[1000] flex flex-col bg-elevated/95 backdrop-blur-xl border border-glass-border shadow-2xl rounded-2xl overflow-hidden origin-bottom-right"
+            className="chatbot-popup fixed bottom-[110px] right-8 w-[350px] sm:w-[380px] min-w-[320px] max-w-[80vw] sm:max-w-[600px] h-[500px] z-[1000] flex flex-col bg-elevated/95 backdrop-blur-xl border border-glass-border shadow-2xl rounded-2xl overflow-hidden origin-bottom-right resize-x"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-accent-purple/20 to-transparent border-b border-glass-border px-5 py-4 flex items-center justify-between">
