@@ -180,10 +180,7 @@ export const navLinks = [
         id: "statistics",
         title: "Statistics",
     },
-    {
-        id: "blog",
-        title: "Blog",
-    },
+
     {
         id: "contact",
         title: "Contact",
@@ -219,7 +216,7 @@ export const socialLinksicons = [
     {
         icon: instagram,
         alt: "Instagram",
-        link: "https://instagram.com/cyberayush08/",
+        link: "https://instagram.com/ai.ahead.yt/",
     },
     {
         icon: facebook,
@@ -255,10 +252,6 @@ const services = [
     {
         title: "Backend Developer",
         icon: backend,
-    },
-    {
-        title: "Data Scientist & ML Engineer",
-        icon: web,
     },
     {
         title: "Content Creator",
@@ -368,7 +361,7 @@ const experiences = [
         company_name: "CyberAyush",
         icon: cyberayush,
         iconBg: "#E6DEDD",
-        link: "https://www.instagram.com/cyberayush08/",
+        link: "https://www.instagram.com/ai.ahead.yt/",
         date: "March 2021 - Present",
         points: [
             "Develop and implement content strategies to align with brand objectives and target audience preferences.",
@@ -421,32 +414,7 @@ const experiences = [
 
 ];
 
-const testimonials = [
-    {
-        testimonial:
-            "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-        name: "Sara Lee",
-        designation: "CFO",
-        company: "Acme Co",
-        image: "https://randomuser.me/api/portraits/women/4.jpg",
-    },
-    {
-        testimonial:
-            "I've never met a web developer who truly cares about their clients' success like Rick does.",
-        name: "Chris Brown",
-        designation: "COO",
-        company: "DEF Corp",
-        image: "https://randomuser.me/api/portraits/men/5.jpg",
-    },
-    {
-        testimonial:
-            "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-        name: "Lisa Wang",
-        designation: "CTO",
-        company: "456 Enterprises",
-        image: "https://randomuser.me/api/portraits/women/6.jpg",
-    },
-];
+
 
 const projects = [
     {
@@ -647,4 +615,4 @@ const education = [
     },
 ];
 
-export { services, technologies, experiences, testimonials, projects, education };
+export { services, technologies, experiences, projects, education };

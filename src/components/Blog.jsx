@@ -52,9 +52,9 @@ const Blog = () => {
     },
     {
       title: "Tech Content Creation",
-      description: "Regular content creation on Instagram (@cyberayush08) covering tech trends, coding tips, and career advice for developers and data scientists.",
+      description: "Regular content creation on Instagram (@ai.ahead.yt) covering tech trends, coding tips, and career advice for developers and data scientists.",
       date: "Since 2021",
-      link: "https://www.instagram.com/cyberayush08/",
+      link: "https://www.instagram.com/ai.ahead.yt/",
     },
   ];
 

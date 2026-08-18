@@ -12,18 +12,17 @@ const StatCard = ({ icon, label, value, subtext, link, index }) => {
       target="_blank"
       rel="noopener noreferrer"
       variants={fadeIn("up", "spring", index * 0.1, 0.75)}
-      className="group relative bg-tertiary p-6 rounded-2xl hover:bg-[#1a1440] transition-all duration-300 cursor-pointer"
-      whileHover={{ scale: 1.05, y: -5 }}
+      className="group glass-card glass-card-hover p-6 transition-all duration-500 hover:-translate-y-2 cursor-pointer"
+      whileHover={{ scale: 1.03 }}
     >
       <div className="flex flex-col items-center text-center">
-        <div className="mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
-          <img src={icon} alt={label} className="w-8 h-8 object-contain" />
+        <div className="mb-4 w-14 h-14 rounded-xl bg-gradient-to-br from-accent-purple/20 to-accent-cyan/20 border border-glass-border flex items-center justify-center group-hover:border-accent-purple/30 transition-all duration-300">
+          <img src={icon} alt={label} className="w-7 h-7 object-contain" />
         </div>
-        <h3 className="text-white text-2xl font-bold mb-2">{value}</h3>
-        <p className="text-secondary text-sm font-medium mb-1">{label}</p>
-        {subtext && <p className="text-gray-500 text-xs">{subtext}</p>}
+        <h3 className="text-white-100 text-2xl font-sora font-bold mb-1 gradient-text">{value}</h3>
+        <p className="text-secondary text-sm font-inter font-medium mb-1">{label}</p>
+        {subtext && <p className="text-secondary/50 text-xs font-inter">{subtext}</p>}
       </div>
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500/0 to-cyan-500/0 group-hover:from-purple-500/10 group-hover:to-cyan-500/10 transition-all duration-300"></div>
     </motion.a>
   );
 };
@@ -36,7 +35,6 @@ const Statistics = () => {
   });
 
   useEffect(() => {
-    // Fetch GitHub stats (using GitHub API)
     const fetchGitHubStats = async () => {
       try {
         const response = await fetch('https://api.github.com/users/theayushgupta08');
@@ -44,17 +42,13 @@ const Statistics = () => {
           const data = await response.json();
           setGithubStats({
             repos: data.public_repos || '20+',
-            contributions: '500+', // Approximate, can be enhanced with GitHub API
+            contributions: '500+',
             followers: data.followers || '50+'
           });
         }
       } catch (error) {
         console.error('Error fetching GitHub stats:', error);
-        setGithubStats({
-          repos: '20+',
-          contributions: '500+',
-          followers: '50+'
-        });
+        setGithubStats({ repos: '20+', contributions: '500+', followers: '50+' });
       }
     };
 
@@ -62,48 +56,12 @@ const Statistics = () => {
   }, []);
 
   const stats = [
-    {
-      icon: github,
-      label: 'GitHub Repositories',
-      value: githubStats.repos,
-      subtext: 'Open Source Projects',
-      link: 'https://github.com/theayushgupta08',
-    },
-    {
-      icon: github,
-      label: 'GitHub Contributions',
-      value: githubStats.contributions,
-      subtext: 'This Year',
-      link: 'https://github.com/theayushgupta08',
-    },
-    {
-      icon: github,
-      label: 'GitHub Followers',
-      value: githubStats.followers,
-      subtext: 'Growing Community',
-      link: 'https://github.com/theayushgupta08',
-    },
-    {
-      icon: leetcode,
-      label: 'LeetCode Problems',
-      value: '100+',
-      subtext: 'Solved & Counting',
-      link: 'https://leetcode.com/u/theayushgupta08/',
-    },
-    {
-      icon: linkedin,
-      label: 'LinkedIn Connections',
-      value: '500+',
-      subtext: 'Professional Network',
-      link: 'https://linkedin.com/in/theayushgupta08',
-    },
-    {
-      icon: github,
-      label: 'Projects Completed',
-      value: '15+',
-      subtext: 'Real-World Solutions',
-      link: 'https://github.com/theayushgupta08',
-    },
+    { icon: github, label: 'GitHub Repos', value: githubStats.repos, subtext: 'Open Source', link: 'https://github.com/theayushgupta08' },
+    { icon: github, label: 'Contributions', value: githubStats.contributions, subtext: 'This Year', link: 'https://github.com/theayushgupta08' },
+    { icon: github, label: 'Followers', value: githubStats.followers, subtext: 'Growing Community', link: 'https://github.com/theayushgupta08' },
+    { icon: leetcode, label: 'LeetCode', value: '100+', subtext: 'Problems Solved', link: 'https://leetcode.com/u/theayushgupta08/' },
+    { icon: linkedin, label: 'Connections', value: '500+', subtext: 'Professional Network', link: 'https://linkedin.com/in/theayushgupta08' },
+    { icon: github, label: 'Projects', value: '15+', subtext: 'Completed', link: 'https://github.com/theayushgupta08' },
   ];
 
   return (
@@ -116,18 +74,17 @@ const Statistics = () => {
     >
       <motion.div variants={textVariant()}>
         <p className={styles.sectionSubText}>My Achievements</p>
-        <h2 className={styles.sectionHeadText}>Statistics</h2>
+        <h2 className={styles.sectionHeadText}>Statistics<span className='gradient-text'>.</span></h2>
       </motion.div>
 
       <motion.p
         variants={fadeIn("", "", 0.1, 1)}
-        className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px] mb-12"
+        className="mt-3 text-secondary font-inter text-[17px] max-w-3xl leading-[30px] mb-12"
       >
-        Here are some metrics that showcase my journey in software development, 
-        problem-solving, and community engagement.
+        Metrics that showcase my journey in software development, problem-solving, and community engagement.
       </motion.p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {stats.map((stat, index) => (
           <StatCard key={index} index={index} {...stat} />
         ))}
@@ -137,5 +94,3 @@ const Statistics = () => {
 };
 
 export default SectionWrapper(Statistics, "statistics");
-
-

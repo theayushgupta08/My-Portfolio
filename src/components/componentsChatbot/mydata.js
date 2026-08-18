@@ -72,7 +72,7 @@ Social Media Links:
 - GitHub: hettps://github.com/theayushgupta08
 - Portfolio: https://theayushgupta08.dqo7oph8ov429.amplifyapp.com/
 - Fiverr: https://www.fiverr.com/theayushgupta08
-- Instagram: https://www.instagram.com/cyberayush08/
+- Instagram: https://www.instagram.com/ai.ahead.yt/
 - Blog - https://innovate-insight.blogspot.com/
 
 My Projects:

@@ -27,7 +27,7 @@ const extractInfo = () => {
       portfolio: 'https://theayushgupta08.online/',
       fiverr: 'https://www.fiverr.com/theayushgupta08',
       freelancer: 'https://www.freelancer.in/u/theayushgupta08',
-      instagram: 'https://www.instagram.com/cyberayush08/',
+      instagram: 'https://www.instagram.com/ai.ahead.yt/',
       blog: 'https://innovate-insight.blogspot.com/'
     }
   };
