@@ -4,11 +4,14 @@ import Certificates from './components/Certificates';
 import Chatbot from './components/Chatbot';
 import Awards from './components/Awards';
 
+import { Analytics } from '@vercel/analytics/react';
+
 const App = () => {
 
   return (
     <BrowserRouter>
       <div className="relative z-0 bg-primary">
+        <Analytics />
         <Chatbot />
         <div className="relative">
           <Navbar />
