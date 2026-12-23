@@ -84,7 +84,7 @@ export const education = [
     title: 'Bachelor of Engineering in Computer Science',
     place: 'Indira College of Engineering and Management, Pune',
     date: '2021 – 2025',
-    grade: 'CGPA: 8.5/10',
+    grade: 'CGPA: 8.4/10',
   },
   {
     title: 'Higher Secondary (12th)',
