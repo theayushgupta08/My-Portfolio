@@ -1,6 +1,6 @@
 # Ayush Gupta's portfolio
 
-A simple one-page portfolio built with React and Vite.
+A one-page, resume-style portfolio built with React and Vite.
 
 - `src/data.js`: all the content (edit this to update the site)
 - `src/App.jsx`: the page

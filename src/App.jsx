@@ -1,52 +1,70 @@
 /* eslint-disable react/prop-types */
 import { Analytics } from '@vercel/analytics/react';
-import { awards, certificates, education, email, experience, links, projects, skills } from './data';
+import { contacts, education, experience, name, projects, summary, title } from './data';
 
-const Links = ({ items }) => (
-  <p className="links">
-    {items.map(({ name, url }) => <a key={name} href={url}>{name}</a>)}
-  </p>
-);
-
-const Section = ({ title, items, children }) => (
+const Section = ({ title, children }) => (
   <section>
     <h2>{title}</h2>
     {children}
-    {items && (
-      <ul>
-        {items.map((item) => (
-          <li key={item.title}>
-            <div className="row">
-              <h3>{item.url ? <a href={item.url}>{item.title}</a> : item.title}</h3>
-              {item.date && <span>{item.date}</span>}
-              {item.demo && <a href={item.demo} aria-label={`${item.title} live demo`}>Demo</a>}
-            </div>
-            {item.text && <p>{item.text}</p>}
-          </li>
-        ))}
-      </ul>
-    )}
   </section>
+);
+
+const Row = ({ left, right }) => (
+  <div className="row">
+    {left}
+    <span>{right}</span>
+  </div>
 );
 
 const App = () => (
   <main>
     <header>
-      <h1>Ayush Gupta</h1>
-      <p>
-        Software engineer in Pune, India. I work on full-stack development and
-        machine learning.
-      </p>
-      <Links items={links} />
+      <h1>{name}</h1>
+      <p className="title">{title}</p>
+      <ul className="contacts">
+        {contacts.map(({ text, url }) => (
+          <li key={text}>{url ? <a href={url}>{text}</a> : text}</li>
+        ))}
+      </ul>
     </header>
 
-    <Section title="Experience" items={experience} />
-    <Section title="Projects" items={projects} />
-    <Section title="Skills"><p>{skills}</p></Section>
-    <Section title="Education" items={education} />
-    <Section title="Awards" items={awards} />
-    <Section title="Certificates" items={certificates} />
-    <Section title="Contact"><p><a href={`mailto:${email}`}>{email}</a></p></Section>
+    <Section title="Summary">
+      <p>{summary}</p>
+    </Section>
+
+    <Section title="Professional Experience">
+      {experience.map((job) => (
+        <article key={job.place}>
+          <Row left={<h3>{job.title}</h3>} right={job.date} />
+          <p className="place">{job.place}</p>
+          <ul>
+            {job.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
+        </article>
+      ))}
+    </Section>
+
+    <Section title="Projects">
+      {projects.map((project) => (
+        <article key={project.title}>
+          <Row
+            left={<h3>{project.title}</h3>}
+            right={<a href={project.url} aria-label={`${project.title} on GitHub`}>GitHub</a>}
+          />
+          <p className="place">{project.tech}</p>
+          <p>{project.text}</p>
+        </article>
+      ))}
+    </Section>
+
+    <Section title="Education">
+      {education.map((school) => (
+        <article key={school.title}>
+          <Row left={<h3>{school.title}</h3>} right={school.date} />
+          <Row left={<p className="place">{school.place}</p>} right={school.grade} />
+        </article>
+      ))}
+    </Section>
 
     <Analytics />
   </main>
