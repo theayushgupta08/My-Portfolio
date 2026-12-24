@@ -1,24 +1,33 @@
 // All the text on the site lives here.
+import twiggy from './images/twiggy.webp';
+import billos from './images/billos.webp';
+import groundgate from './images/groundgate.webp';
+import signal from './images/signal.webp';
+import dineflow from './images/dineflow.webp';
+import reel from './images/reel.webp';
 
 export const name = 'Ayush Gupta';
 export const title = 'Software Engineer';
 
-export const contacts = [
-  { text: 'Pune, India' },
-  { text: 'mrayushg08@gmail.com', url: 'mailto:mrayushg08@gmail.com' },
-  { text: 'linkedin.com/in/theayushgupta08', url: 'https://linkedin.com/in/theayushgupta08/' },
-  { text: 'github.com/theayushgupta08', url: 'https://github.com/theayushgupta08/' },
+export const location = 'Pune, India';
+export const email = 'mrayushg08@gmail.com';
+
+export const links = [
+  { text: 'LinkedIn', url: 'https://linkedin.com/in/theayushgupta08/' },
+  { text: 'GitHub', url: 'https://github.com/theayushgupta08/' },
   { text: 'Resume PDF', url: '/Ayush_Gupta.pdf' },
 ];
 
 export const summary =
   'Software engineer with experience in backend development, microservices and full-stack web applications. I work with Python, JavaScript, TypeScript, React and Node.js, and have a strong interest in machine learning and AI.';
 
+// `from` and `to` ('YYYY-MM') place an entry on the timeline. No `to` means it is ongoing.
 export const experience = [
   {
     title: 'Software Engineer',
     place: 'Raja Software Labs, Pune',
     date: 'Feb 2026 – Present',
+    from: '2026-02',
     points: [
       'Debugged and fixed API communication issues across microservices, improving backend reliability.',
       'Fixed backend bugs that dropped authentication metadata and request payloads during API handoffs.',
@@ -30,6 +39,8 @@ export const experience = [
     title: 'Software Developer',
     place: 'Sqano Systems Pvt. Ltd., Pune',
     date: 'Jun 2025 – Nov 2025',
+    from: '2025-06',
+    to: '2025-11',
     points: [
       'Worked on iQan.ai, a SaaS product built with MongoDB, Express.js, React, Node.js and Supabase.',
       'Maintained code quality with unit testing, Git workflows and CI/CD pipelines.',
@@ -42,60 +53,77 @@ const github = 'https://github.com/theayushgupta08';
 
 export const projects = [
   {
-    title: 'Hotel Room Reservation System',
-    url: `${github}/Hotel-Room-Reservation-System---frontend`,
-    tech: 'React, Python, FastAPI',
-    text: 'Book rooms and see availability on a visual layout of the hotel.',
+    title: 'Twiggy Genie',
+    image: twiggy,
+    code: `${github}/twiggy-genie`,
+    live: 'https://twiggy-genie-ag08.vercel.app/',
+    tech: 'FastAPI, React, PostgreSQL, MCP',
+    text: 'Order a demo meal by chat, or from Claude and ChatGPT over MCP. It checks your diet, allergies and budget, and waits for your yes.',
   },
   {
-    title: 'Where is my BUS?',
-    url: `${github}/whereismybus`,
-    tech: 'MERN stack, Kafka',
-    text: 'Live local bus tracking, route management and passenger assistance.',
+    title: 'BillOS',
+    image: billos,
+    // The repository is private, so only the live site is linked.
+    live: 'https://bill-os-nine.vercel.app',
+    tech: 'Spring Boot, Next.js, PostgreSQL, Redis',
+    text: 'GST billing, stock and accounts for Indian businesses, with each company’s books kept separate.',
   },
   {
-    title: 'Customized EBill-Generator',
-    url: `${github}/ncm-services`,
-    tech: 'React, TypeScript, Vite',
-    text: 'Creates electronic invoices with PDF export for New Calcutta Motors.',
+    title: 'GroundGate Lite',
+    image: groundgate,
+    code: `${github}/groundgate-lite`,
+    tech: 'Python, BM25, vector search, pgvector',
+    text: 'Answers questions from your documents with citations, and says “I don’t know” when the answer isn’t there.',
   },
   {
-    title: 'Nifty Index Data Scraper',
-    url: `${github}/nifty-indices-web-scrapping`,
-    tech: 'Python, Selenium, Tkinter',
-    text: 'Downloads historical Nifty index prices to CSV or Excel.',
+    title: 'Signal',
+    image: signal,
+    code: `${github}/signal-ops`,
+    live: 'https://theayushgupta08.github.io/signal-ops/',
+    tech: 'Python, JavaScript, SVG',
+    text: 'Shows an operations team which service to investigate first, using error rates, latency and cost.',
   },
   {
-    title: 'Linktree Clone',
-    url: `${github}/linktree-clone`,
-    tech: 'Next.js, MongoDB',
-    text: 'Lets users create one page that holds all their links.',
+    title: 'DineFlow',
+    image: dineflow,
+    code: `${github}/rbac-restaurent-frontend`,
+    live: 'https://dineflow-chi-ten.vercel.app',
+    tech: 'NestJS, Next.js, PostgreSQL, Prisma',
+    text: 'Guests scan a table’s QR code to order. Staff run the kitchen, tables and bills from one screen.',
   },
   {
-    title: 'Zen List',
-    url: `${github}/ZenList-Day-Planner`,
-    tech: 'React, MongoDB, Tailwind CSS',
-    text: 'A to-do app for planning and organizing daily tasks.',
+    title: 'Reel Explainer Bot',
+    image: reel,
+    code: `${github}/reel-explainer-bot`,
+    tech: 'Python, Gemini, Telegram',
+    text: 'Send it a reel or video link on Telegram and get a summary, the steps, the tools it mentions or a fact check.',
   },
 ];
 
 export const education = [
   {
     title: 'Bachelor of Engineering in Computer Science',
+    short: 'B.E. in Computer Science',
     place: 'Indira College of Engineering and Management, Pune',
     date: '2021 – 2025',
+    from: '2021-07',
+    to: '2025-06',
     grade: 'CGPA: 8.4/10',
   },
   {
     title: 'Higher Secondary (12th)',
     place: 'Surmount International School, Gorakhpur',
     date: '2019 – 2020',
+    from: '2019-04',
+    to: '2020-03',
     grade: '77%',
   },
   {
     title: 'Secondary (10th)',
     place: 'Surmount International School, Gorakhpur',
     date: '2017 – 2018',
+    from: '2017-04',
+    to: '2018-03',
     grade: '85%',
   },
 ];

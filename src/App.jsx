@@ -1,73 +1,107 @@
-/* eslint-disable react/prop-types */
+import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { contacts, education, experience, name, projects, summary, title } from './data';
+import Timeline from './Timeline';
+import { education, email, experience, links, location, name, projects, summary, title } from './data';
 
-const Section = ({ title, children }) => (
-  <section>
-    <h2>{title}</h2>
-    {children}
-  </section>
-);
+const Projects = () => {
+  const [active, setActive] = useState(0);
 
-const Row = ({ left, right }) => (
-  <div className="row">
-    {left}
-    <span>{right}</span>
-  </div>
-);
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <div className="projects">
+        <ul>
+          {projects.map((project, index) => (
+            <li
+              key={project.title}
+              className={index === active ? 'active' : undefined}
+              onPointerEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+            >
+              <img src={project.image} alt="" loading="lazy" />
+              <h3><a href={project.live ?? project.code}>{project.title}</a></h3>
+              <p>{project.text}</p>
+              <p className="tech">{project.tech}</p>
+              <p className="actions">
+                {project.live && <a href={project.live} aria-label={`${project.title} live site`}>Live site</a>}
+                {project.code && <a href={project.code} aria-label={`${project.title} on GitHub`}>GitHub</a>}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="preview" aria-hidden="true">
+          {projects.map((project, index) => (
+            <img key={project.title} src={project.image} alt="" className={index === active ? 'active' : undefined} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const App = () => (
-  <main>
-    <header>
-      <h1>{name}</h1>
-      <p className="title">{title}</p>
-      <ul className="contacts">
-        {contacts.map(({ text, url }) => (
-          <li key={text}>{url ? <a href={url}>{text}</a> : text}</li>
-        ))}
-      </ul>
+  <>
+    <header className="top">
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+      </nav>
+      <a className="button" href={`mailto:${email}`}>Email me</a>
     </header>
 
-    <Section title="Summary">
-      <p>{summary}</p>
-    </Section>
+    <main>
+      <div className="hero">
+        <h1>{name}</h1>
+        <div className="intro">
+          <p className="role">{title}<br />{location}</p>
+          <p className="summary">{summary}</p>
+        </div>
+        <Timeline />
+      </div>
 
-    <Section title="Professional Experience">
-      {experience.map((job) => (
-        <article key={job.place}>
-          <Row left={<h3>{job.title}</h3>} right={job.date} />
-          <p className="place">{job.place}</p>
-          <ul>
-            {job.points.map((point) => <li key={point}>{point}</li>)}
-          </ul>
-        </article>
-      ))}
-    </Section>
+      <section id="experience">
+        <h2>Experience</h2>
+        {experience.map((job) => (
+          <article className="job" key={job.place}>
+            <div>
+              <h3>{job.place.split(',')[0]}</h3>
+              <p>{job.title}</p>
+              <p className="muted">{job.date}</p>
+            </div>
+            <ul>
+              {job.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </section>
 
-    <Section title="Projects">
-      {projects.map((project) => (
-        <article key={project.title}>
-          <Row
-            left={<h3>{project.title}</h3>}
-            right={<a href={project.url} aria-label={`${project.title} on GitHub`}>GitHub</a>}
-          />
-          <p className="place">{project.tech}</p>
-          <p>{project.text}</p>
-        </article>
-      ))}
-    </Section>
+      <Projects />
 
-    <Section title="Education">
-      {education.map((school) => (
-        <article key={school.title}>
-          <Row left={<h3>{school.title}</h3>} right={school.date} />
-          <Row left={<p className="place">{school.place}</p>} right={school.grade} />
-        </article>
-      ))}
-    </Section>
+      <section id="education">
+        <h2>Education</h2>
+        <div className="schools">
+          {education.map((school) => (
+            <article key={school.title}>
+              <p className="grade">{school.grade}</p>
+              <h3>{school.title}</h3>
+              <p>{school.place}</p>
+              <p className="muted">{school.date}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a className="email" href={`mailto:${email}`}>{email}</a>
+      <p>
+        {links.map(({ text, url }) => <a key={text} href={url}>{text}</a>)}
+      </p>
+    </footer>
 
     <Analytics />
-  </main>
+  </>
 );
 
 export default App;
