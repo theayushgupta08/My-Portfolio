@@ -12,20 +12,20 @@ const Projects = () => {
       <div className="projects">
         <ul>
           {projects.map((project, index) => (
-            <li key={project.title} className={index === active ? 'active' : undefined}>
-              <a
-                href={project.url}
-                onPointerEnter={() => setActive(index)}
-                onFocus={() => setActive(index)}
-              >
-                <img src={project.image} alt="" loading="lazy" />
-                <h3>{project.title}</h3>
-                <p>{project.text}</p>
-                <p className="meta">
-                  <span>{project.tech}</span>
-                  <span className="go">View on GitHub</span>
-                </p>
-              </a>
+            <li
+              key={project.title}
+              className={index === active ? 'active' : undefined}
+              onPointerEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+            >
+              <img src={project.image} alt="" loading="lazy" />
+              <h3><a href={project.live ?? project.code}>{project.title}</a></h3>
+              <p>{project.text}</p>
+              <p className="tech">{project.tech}</p>
+              <p className="actions">
+                {project.live && <a href={project.live} aria-label={`${project.title} live site`}>Live site</a>}
+                {project.code && <a href={project.code} aria-label={`${project.title} on GitHub`}>GitHub</a>}
+              </p>
             </li>
           ))}
         </ul>

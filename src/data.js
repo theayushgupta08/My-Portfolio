@@ -1,10 +1,10 @@
 // All the text on the site lives here.
-import hrrs from './images/hrrs.webp';
-import whereismybus from './images/whereismybus.webp';
-import ncmservices from './images/ncmservices.webp';
-import niftyindices from './images/niftyindices.webp';
-import linktreeclone from './images/linktreeclone.webp';
-import zenlist from './images/zenlist.webp';
+import twiggy from './images/twiggy.webp';
+import billos from './images/billos.webp';
+import groundgate from './images/groundgate.webp';
+import signal from './images/signal.webp';
+import dineflow from './images/dineflow.webp';
+import reel from './images/reel.webp';
 
 export const name = 'Ayush Gupta';
 export const title = 'Software Engineer';
@@ -53,46 +53,50 @@ const github = 'https://github.com/theayushgupta08';
 
 export const projects = [
   {
-    title: 'Where is my BUS?',
-    image: whereismybus,
-    url: `${github}/whereismybus`,
-    tech: 'MERN stack, Kafka',
-    text: 'Live local bus tracking, route management and passenger assistance.',
+    title: 'Twiggy Genie',
+    image: twiggy,
+    code: `${github}/twiggy-genie`,
+    live: 'https://twiggy-genie-ag08.vercel.app/',
+    tech: 'FastAPI, React, PostgreSQL, MCP',
+    text: 'Order a demo meal by chat, or from Claude and ChatGPT over MCP. It checks your diet, allergies and budget, and waits for your yes.',
   },
   {
-    title: 'Hotel Room Reservation System',
-    image: hrrs,
-    url: `${github}/Hotel-Room-Reservation-System---frontend`,
-    tech: 'React, Python, FastAPI',
-    text: 'Book rooms and see availability on a visual layout of the hotel.',
+    title: 'BillOS',
+    image: billos,
+    // The repository is private, so only the live site is linked.
+    live: 'https://bill-os-nine.vercel.app',
+    tech: 'Spring Boot, Next.js, PostgreSQL, Redis',
+    text: 'GST billing, stock and accounts for Indian businesses, with each company’s books kept separate.',
   },
   {
-    title: 'Customized EBill-Generator',
-    image: ncmservices,
-    url: `${github}/ncm-services`,
-    tech: 'React, TypeScript, Vite',
-    text: 'Creates electronic invoices with PDF export for New Calcutta Motors.',
+    title: 'GroundGate Lite',
+    image: groundgate,
+    code: `${github}/groundgate-lite`,
+    tech: 'Python, BM25, vector search, pgvector',
+    text: 'Answers questions from your documents with citations, and says “I don’t know” when the answer isn’t there.',
   },
   {
-    title: 'Nifty Index Data Scraper',
-    image: niftyindices,
-    url: `${github}/nifty-indices-web-scrapping`,
-    tech: 'Python, Selenium, Tkinter',
-    text: 'Downloads historical Nifty index prices to CSV or Excel.',
+    title: 'Signal',
+    image: signal,
+    code: `${github}/signal-ops`,
+    live: 'https://theayushgupta08.github.io/signal-ops/',
+    tech: 'Python, JavaScript, SVG',
+    text: 'Shows an operations team which service to investigate first, using error rates, latency and cost.',
   },
   {
-    title: 'Linktree Clone',
-    image: linktreeclone,
-    url: `${github}/linktree-clone`,
-    tech: 'Next.js, MongoDB',
-    text: 'Lets users create one page that holds all their links.',
+    title: 'DineFlow',
+    image: dineflow,
+    code: `${github}/rbac-restaurent-frontend`,
+    live: 'https://dineflow-chi-ten.vercel.app',
+    tech: 'NestJS, Next.js, PostgreSQL, Prisma',
+    text: 'Guests scan a table’s QR code to order. Staff run the kitchen, tables and bills from one screen.',
   },
   {
-    title: 'Zen List',
-    image: zenlist,
-    url: `${github}/ZenList-Day-Planner`,
-    tech: 'React, MongoDB, Tailwind CSS',
-    text: 'A to-do app for planning and organizing daily tasks.',
+    title: 'Reel Explainer Bot',
+    image: reel,
+    code: `${github}/reel-explainer-bot`,
+    tech: 'Python, Gemini, Telegram',
+    text: 'Send it a reel or video link on Telegram and get a summary, the steps, the tools it mentions or a fact check.',
   },
 ];
 

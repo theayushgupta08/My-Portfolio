@@ -81,16 +81,17 @@ section { padding-top: clamp(88px, 12vw, 168px); }
 
 /* Projects */
 .projects { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
-.projects li a { display: block; padding-block: 18px; }
-.projects li:first-child a { padding-top: 0; }
+.projects li { padding-block: 16px; }
+.projects li:first-child { padding-top: 0; }
 .projects li img { display: none; }
 .projects h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 6px; color: var(--muted); transition: color .25s; }
 .projects .active h3 { color: var(--bright); }
 .projects li p { font-size: 16px; color: var(--muted); }
 .projects .active p { color: var(--text); }
-.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
-.go { font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.projects .active .go { color: var(--work); text-decoration-color: currentColor; }
+.projects li .tech, .projects .active .tech { color: var(--muted); }
+.actions { display: flex; gap: 20px; }
+.actions a { padding-block: 4px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.projects .active .actions a { color: var(--work); text-decoration-color: currentColor; }
 .preview { position: sticky; top: 32px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--raised); }
 .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; scale: 1.03; transition: opacity .4s, scale .7s var(--ease); }
 .preview .active { opacity: 1; scale: 1; }
@@ -120,11 +121,11 @@ footer p a:hover { color: var(--bright); }
   .job > div { position: static; }
   .preview { display: none; }
   .projects ul { display: grid; gap: 40px; }
-  .projects li a, .projects li:first-child a { padding: 0; }
-  .projects li img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 16px; }
+  .projects li, .projects li:first-child { padding: 0; }
+  .projects li img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 10px; margin-bottom: 16px; }
   .projects h3, .projects .active h3 { color: var(--bright); }
   .projects li p, .projects .active p { color: var(--text); }
-  .go, .projects .active .go { color: var(--work); }
+  .actions a, .projects .active .actions a { color: var(--work); }
   .schools { grid-template-columns: 1fr; }
   .grade { margin-bottom: 8px; }
 }
