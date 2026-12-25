@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import Contributions from './Contributions';
+import Activity from './Activity';
 import Timeline from './Timeline';
-import { education, email, experience, links, location, name, projects, resume, summary, title } from './data';
+import { activity, education, email, experience, links, location, name, projects, resume, summary, title } from './data';
 
 const Projects = () => {
   const [active, setActive] = useState(0);
@@ -80,7 +80,7 @@ const App = () => (
 
       <Projects />
 
-      <Contributions />
+      {activity.map((item) => <Activity key={item.source} {...item} />)}
 
       <section id="education">
         <h2>Education</h2>
