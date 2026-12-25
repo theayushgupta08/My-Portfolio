@@ -38,7 +38,7 @@ export const experience = [
     ],
   },
   {
-    title: 'Software Developer',
+    title: 'Software Engineer',
     place: 'Sqano Systems Pvt. Ltd., Pune',
     date: 'Jun 2025 – Nov 2025',
     from: '2025-06',
