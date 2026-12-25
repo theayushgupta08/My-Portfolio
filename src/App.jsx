@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Contributions from './Contributions';
 import Timeline from './Timeline';
-import { education, email, experience, links, location, name, projects, summary, title } from './data';
+import { education, email, experience, links, location, name, projects, resume, summary, title } from './data';
 
 const Projects = () => {
   const [active, setActive] = useState(0);
@@ -57,6 +57,7 @@ const App = () => (
         <div className="intro">
           <p className="role">{title}<br />{location}</p>
           <p className="summary">{summary}</p>
+          <p className="resume"><a className="button" href={resume}>View resume</a></p>
         </div>
         <Timeline />
       </div>

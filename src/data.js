@@ -12,14 +12,16 @@ export const title = 'Software Engineer';
 export const location = 'Pune, India';
 export const email = 'mrayushg08@gmail.com';
 
+export const resume = '/Ayush_Gupta.pdf';
+
 export const links = [
   { text: 'LinkedIn', url: 'https://linkedin.com/in/theayushgupta08/' },
   { text: 'GitHub', url: 'https://github.com/theayushgupta08/' },
-  { text: 'Resume PDF', url: '/Ayush_Gupta.pdf' },
+  { text: 'Resume PDF', url: resume },
 ];
 
 export const summary =
-  'Software engineer with experience in backend development, microservices and full-stack web applications. I work with Python, JavaScript, TypeScript, React and Node.js, and have a strong interest in machine learning and AI.';
+  'I fix the backend bugs that break APIs between services. I also build full products on my own: a GST billing app, a restaurant ordering system, and a food-ordering assistant that works inside Claude and ChatGPT.';
 
 // `from` and `to` ('YYYY-MM') place an entry on the timeline. No `to` means it is ongoing.
 export const experience = [
