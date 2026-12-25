@@ -109,8 +109,8 @@ export const projects = [
 
 export const education = [
   {
-    title: 'Bachelor of Engineering in Computer Science',
-    short: 'B.E. in Computer Science',
+    title: 'Bachelor of Engineering in Computer Engineering',
+    short: 'B.E. in Computer Engineering',
     place: 'Indira College of Engineering and Management, Pune',
     date: '2021 – 2025',
     from: '2021-07',
