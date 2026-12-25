@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import Contributions from './Contributions';
 import Timeline from './Timeline';
 import { education, email, experience, links, location, name, projects, summary, title } from './data';
 
@@ -77,6 +78,8 @@ const App = () => (
       </section>
 
       <Projects />
+
+      <Contributions />
 
       <section id="education">
         <h2>Education</h2>

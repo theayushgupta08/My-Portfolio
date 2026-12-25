@@ -5,6 +5,8 @@ A dark one-page portfolio built with React and Vite.
 - `src/data.js`: all the content (edit this to update the site)
 - `src/App.jsx`: the page
 - `src/Timeline.jsx`: the career timeline at the top
+- `src/Contributions.jsx`: the GitHub contribution calendar
+- `api/contributions.js`: the Vercel function that loads those numbers from GitHub
 - `src/images/`: project screenshots
 - `src/index.css`: the styles
 
@@ -14,3 +16,6 @@ A dark one-page portfolio built with React and Vite.
 npm install
 npm run dev
 ```
+
+`npm run dev` doesn't run the function, so the GitHub section shows a link instead.
+Use `npx vercel dev` to see it locally.
