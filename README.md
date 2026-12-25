@@ -5,6 +5,7 @@ A dark one-page portfolio built with React and Vite.
 - `src/data.js`: all the content (edit this to update the site)
 - `src/App.jsx`: the page
 - `src/Timeline.jsx`: the career timeline at the top
+- `src/lens.js`: the circle of colour around the mouse
 - `src/Projects.jsx`: the projects, which change as you scroll
 - `src/Activity.jsx`: the GitHub and LeetCode calendars
 - `api/`: the Vercel functions that load those numbers

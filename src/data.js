@@ -58,7 +58,7 @@ export const experience = [
 
 const github = 'https://github.com/theayushgupta08';
 
-// `color` shows when the mouse is over the project's name.
+// `color` is the project's colour in the circle around the mouse.
 export const projects = [
   {
     title: 'Twiggy Genie',
