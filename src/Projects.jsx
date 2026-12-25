@@ -40,6 +40,7 @@ const Projects = () => {
             {projects.map((project, index) => (
               <li
                 key={project.title}
+                style={{ '--hue': project.color }}
                 className={index === active ? 'active' : undefined}
                 onClick={(event) => {
                   if (index === active || !isPinned()) return;
