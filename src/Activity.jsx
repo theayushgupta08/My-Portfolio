@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { links } from './data';
 
-const profile = links.find(({ text }) => text === 'GitHub').url;
 const placeholder = Array.from({ length: 371 }, (_, index) => ({ date: index, level: 0 }));
 
 // Dates are calendar days, so read them as UTC to avoid shifting by time zone.
@@ -23,41 +21,48 @@ const summarize = (days) => {
   return { total, thisMonth, longest, active: days.filter(({ count }) => count).length };
 };
 
-const Contributions = () => {
-  const [days, setDays] = useState(null);
+// `source` is the name of a function in the api folder, and `noun` is what it counts.
+const Activity = ({ title, source, noun, profile }) => {
+  const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
   const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/api/contributions', { signal: controller.signal })
+    fetch(`/api/${source}`, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
-      .then((data) => setDays(data.days))
+      .then(setData)
       .catch(() => controller.signal.aborted || setFailed(true));
     return () => controller.abort();
-  }, []);
+  }, [source]);
 
+  const days = data?.days;
   const stats = days && summarize(days);
-  const cells = days ?? placeholder;
+  const facts = [
+    data?.solved && ['Last year', plural(stats.total, noun)],
+    [days ? format(days.at(-1).date, { month: 'long' }) : 'This month', stats && plural(stats.thisMonth, noun)],
+    ['Active', stats && plural(stats.active, 'day')],
+    ['Longest streak', stats && plural(stats.longest, 'day')],
+  ].filter(Boolean);
 
   return (
-    <section id="github">
-      <h2>GitHub</h2>
+    <section id={source} className="activity">
+      <h2>{title}</h2>
       {failed ? (
-        <p><a className="profile" href={profile}>See my contributions on GitHub</a></p>
+        <p><a className="profile" href={profile}>See my {noun}s on {title}</a></p>
       ) : (
-        <div className="github" aria-busy={!days}>
+        <div className="year-view" aria-busy={!days}>
           <p className="total">
-            <strong>{stats ? stats.total.toLocaleString('en') : '\u2013'}</strong>
-            <span>contributions in the last year</span>
+            <strong>{stats ? (data.solved ?? stats.total).toLocaleString('en') : '\u2013'}</strong>
+            <span>{data?.solved ? 'problems solved' : `${noun}s in the last year`}</span>
           </p>
           <dl>
-            <div><dt>{days ? format(days.at(-1).date, { month: 'long' }) : 'This month'}</dt><dd>{stats ? plural(stats.thisMonth, 'contribution') : '\u2013'}</dd></div>
-            <div><dt>Active</dt><dd>{stats ? plural(stats.active, 'day') : '\u2013'}</dd></div>
-            <div><dt>Longest streak</dt><dd>{stats ? plural(stats.longest, 'day') : '\u2013'}</dd></div>
+            {facts.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value ?? '\u2013'}</dd></div>
+            ))}
           </dl>
           <div className="calendar" aria-hidden="true" onPointerLeave={() => setHovered(null)}>
-            {cells.map((day, index) => (
+            {(days ?? placeholder).map((day, index) => (
               <i
                 key={day.date}
                 data-level={day.level}
@@ -69,10 +74,10 @@ const Contributions = () => {
           <div className="legend">
             <span aria-hidden="true">
               {hovered
-                ? `${plural(hovered.count, 'contribution')} on ${format(hovered.date, { day: 'numeric', month: 'long', year: 'numeric' })}`
+                ? `${plural(hovered.count, noun)} on ${format(hovered.date, { day: 'numeric', month: 'long', year: 'numeric' })}`
                 : days && `${format(days[0].date, { month: 'short', year: 'numeric' })} to today`}
             </span>
-            <a className="profile" href={profile}>View my GitHub</a>
+            <a className="profile" href={profile}>View my {title}</a>
           </div>
         </div>
       )}
@@ -80,4 +85,4 @@ const Contributions = () => {
   );
 };
 
-export default Contributions;
+export default Activity;

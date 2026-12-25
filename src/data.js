@@ -20,6 +20,11 @@ export const links = [
   { text: 'Resume PDF', url: resume },
 ];
 
+export const activity = [
+  { title: 'GitHub', source: 'github', noun: 'contribution', profile: 'https://github.com/theayushgupta08' },
+  { title: 'LeetCode', source: 'leetcode', noun: 'submission', profile: 'https://leetcode.com/u/theayushgupta08/' },
+];
+
 export const summary =
   'I fix the backend bugs that break APIs between services. I also build full products on my own: a GST billing app, a restaurant ordering system, and a food-ordering assistant that works inside Claude and ChatGPT.';
 
