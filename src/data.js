@@ -3,7 +3,7 @@ import twiggy from './images/twiggy.webp';
 import billos from './images/billos.webp';
 import groundgate from './images/groundgate.webp';
 import signal from './images/signal.webp';
-import dineflow from './images/dineflow.webp';
+import jeemno from './images/jeemno.webp';
 import reel from './images/reel.webp';
 
 export const name = 'Ayush Gupta';
@@ -84,12 +84,12 @@ export const projects = [
     text: 'Shows an operations team which service to investigate first, using error rates, latency and cost.',
   },
   {
-    title: 'DineFlow',
-    image: dineflow,
+    title: 'Jeemno',
+    image: jeemno,
     code: `${github}/rbac-restaurent-frontend`,
     live: 'https://dineflow-chi-ten.vercel.app',
-    tech: 'NestJS, Next.js, PostgreSQL, Prisma',
-    text: 'Guests scan a table’s QR code to order. Staff run the kitchen, tables and bills from one screen.',
+    tech: 'NestJS, Next.js, PostgreSQL, Socket.IO',
+    text: 'QR ordering for any number of restaurants. Guests order from their phones, and the kitchen, waiters and cashier see it live.',
   },
   {
     title: 'Reel Explainer Bot',
