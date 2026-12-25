@@ -1,44 +1,8 @@
-import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Activity from './Activity';
+import Projects from './Projects';
 import Timeline from './Timeline';
-import { activity, education, email, experience, links, location, name, projects, resume, summary, title } from './data';
-
-const Projects = () => {
-  const [active, setActive] = useState(0);
-
-  return (
-    <section id="projects">
-      <h2>Projects</h2>
-      <div className="projects">
-        <ul>
-          {projects.map((project, index) => (
-            <li
-              key={project.title}
-              className={index === active ? 'active' : undefined}
-              onPointerEnter={() => setActive(index)}
-              onFocus={() => setActive(index)}
-            >
-              <img src={project.image} alt="" loading="lazy" />
-              <h3><a href={project.live ?? project.code}>{project.title}</a></h3>
-              <p>{project.text}</p>
-              <p className="tech">{project.tech}</p>
-              <p className="actions">
-                {project.live && <a href={project.live} aria-label={`${project.title} live site`}>Live site</a>}
-                {project.code && <a href={project.code} aria-label={`${project.title} on GitHub`}>GitHub</a>}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <div className="preview" aria-hidden="true">
-          {projects.map((project, index) => (
-            <img key={project.title} src={project.image} alt="" className={index === active ? 'active' : undefined} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+import { activity, education, email, experience, links, location, name, resume, summary, title } from './data';
 
 const App = () => (
   <>
