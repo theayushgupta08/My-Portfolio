@@ -17,10 +17,7 @@ const App = () => (
 
     <main>
       <div className="hero">
-        {/* One element per letter, so each can change colour on its own. */}
-        <h1 aria-label={name}>
-          {[...name].map((letter, index) => <span key={index} aria-hidden="true">{letter}</span>)}
-        </h1>
+        <h1>{name}</h1>
         <div className="intro">
           <p className="role">{title}<br />{location}</p>
           <p className="summary">{summary}</p>
@@ -35,7 +32,7 @@ const App = () => (
           <article className="job" key={job.place}>
             <div>
               <h3>{job.place.split(',')[0]}</h3>
-              <p className="post">{job.title}</p>
+              <p>{job.title}</p>
               <p className="muted">{job.date}</p>
             </div>
             <ul>
