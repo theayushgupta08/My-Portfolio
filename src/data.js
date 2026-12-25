@@ -58,10 +58,12 @@ export const experience = [
 
 const github = 'https://github.com/theayushgupta08';
 
+// `color` shows when the mouse is over the project's name.
 export const projects = [
   {
     title: 'Twiggy Genie',
     image: twiggy,
+    color: '#ffc845',
     code: `${github}/twiggy-genie`,
     live: 'https://twiggy-genie-ag08.vercel.app/',
     tech: 'FastAPI, React, PostgreSQL, MCP',
@@ -70,6 +72,7 @@ export const projects = [
   {
     title: 'BillOS',
     image: billos,
+    color: '#6f97ff',
     // The repository is private, so only the live site is linked.
     live: 'https://bill-os-nine.vercel.app',
     tech: 'Spring Boot, Next.js, PostgreSQL, Redis',
@@ -78,6 +81,7 @@ export const projects = [
   {
     title: 'GroundGate Lite',
     image: groundgate,
+    color: '#dc8cf2',
     code: `${github}/groundgate-lite`,
     tech: 'Python, BM25, vector search, pgvector',
     text: 'Answers questions from your documents with citations, and says “I don’t know” when the answer isn’t there.',
@@ -85,6 +89,7 @@ export const projects = [
   {
     title: 'Signal',
     image: signal,
+    color: '#3ecf9e',
     code: `${github}/signal-ops`,
     live: 'https://theayushgupta08.github.io/signal-ops/',
     tech: 'Python, JavaScript, SVG',
@@ -93,6 +98,7 @@ export const projects = [
   {
     title: 'Jeemno',
     image: jeemno,
+    color: '#c4adff',
     code: `${github}/rbac-restaurent-frontend`,
     live: 'https://dineflow-chi-ten.vercel.app',
     tech: 'NestJS, Next.js, PostgreSQL, Socket.IO',
@@ -101,6 +107,7 @@ export const projects = [
   {
     title: 'Reel Explainer Bot',
     image: reel,
+    color: '#55b9f3',
     code: `${github}/reel-explainer-bot`,
     tech: 'Python, Gemini, Telegram',
     text: 'Send it a reel or video link on Telegram and get a summary, the steps, the tools it mentions or a fact check.',

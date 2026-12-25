@@ -1,13 +1,15 @@
 :root {
   color-scheme: dark;
-  --bg: #15121b;
-  --raised: #201c29;
-  --line: #342e40;
-  --text: #d9d4e0;
-  --bright: #faf7fd;
-  --muted: #a49cb1;
-  --work: #ffb57d;
-  --study: #9fb2ff;
+  --bg: #0c0c0c;
+  --raised: #1c1c1c;
+  --line: #333;
+  --text: #d4d4d4;
+  --bright: #fff;
+  --muted: #9c9c9c;
+  --work: #fff;
+  --study: #8c8c8c;
+  --orange: #ffb57d;
+  --blue: #9fb2ff;
   --gutter: clamp(20px, 5.5vw, 80px);
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
@@ -37,10 +39,8 @@ h2 { font-size: clamp(32px, 4.4vw, 60px); font-stretch: 118%; font-weight: 600; 
 /* Top bar */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
 .top nav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
-.top nav a { padding-block: 8px; color: var(--muted); transition: color .2s; }
-.top nav a:hover { color: var(--bright); }
-.button { flex-shrink: 0; padding: 8px 18px; border-radius: 8px; background: var(--bright); color: var(--bg); font-weight: 600; transition: background .2s; }
-.button:hover { background: var(--work); }
+.top nav a { padding-block: 8px; color: var(--muted); }
+.button { flex-shrink: 0; padding: 8px 18px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--muted); color: var(--bright); font-weight: 600; }
 
 /* Hero */
 .hero { padding-top: clamp(20px, 3vh, 40px); }
@@ -48,8 +48,7 @@ h1 { font-size: clamp(38px, 12.6vw, 184px); font-stretch: 125%; font-weight: 700
 .intro { display: grid; grid-template-columns: 280px minmax(0, 700px); grid-template-rows: auto 1fr; row-gap: 16px; margin-top: clamp(20px, 3.4vh, 36px); }
 .role { color: var(--bright); font-weight: 600; }
 .summary { grid-area: 1 / 2 / 3; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; text-wrap: pretty; }
-.resume .button { display: inline-block; background: var(--work); }
-.resume .button:hover { background: var(--bright); }
+.resume .button { display: inline-block; background: var(--bright); box-shadow: none; color: var(--bg); }
 
 /* Timeline */
 .timeline { position: relative; margin-top: clamp(32px, 5vh, 56px); padding-top: 36px; }
@@ -60,13 +59,12 @@ h1 { font-size: clamp(38px, 12.6vw, 184px); font-stretch: 125%; font-weight: 700
 
 .timeline li a { position: relative; display: grid; grid-template-columns: 280px 1fr; align-items: center; min-height: 54px; }
 .label { padding-right: 20px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-.label strong { display: block; color: var(--text); font-size: 15px; font-weight: 600; transition: color .2s; }
+.label strong { display: block; color: var(--text); font-size: 15px; font-weight: 600; }
 .lane { display: block; position: relative; height: 28px; }
-.bar { position: absolute; z-index: 1; inset-block: 0; min-width: 6px; border-radius: 4px; background: var(--color); transform-origin: left; animation: grow .8s var(--ease) calc(.2s + var(--order) * .16s) backwards; }
-.study { --color: var(--study); }
-.work { --color: var(--work); }
+.bar { position: absolute; z-index: 1; inset-block: 0; min-width: 6px; border-radius: 4px; background: linear-gradient(var(--hue), var(--hue)) no-repeat 0 / 0 100% var(--color); transform-origin: left; animation: grow .8s var(--ease) calc(.2s + var(--order) * .16s) backwards; }
+.study { --color: var(--study); --hue: var(--blue); }
+.work { --color: var(--work); --hue: var(--orange); }
 .date { position: absolute; top: 50%; translate: 0 -50%; padding-inline: 10px; background: var(--bg); font-size: 14px; line-height: 20px; white-space: nowrap; color: var(--muted); }
-.timeline a:hover strong, .timeline a:hover .date { color: var(--color); }
 .ongoing::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color); animation: pulse 2.4s ease-out 1.6s infinite; }
 
 @keyframes grow { from { transform: scaleX(0); } }
@@ -84,6 +82,7 @@ section { padding-top: clamp(88px, 12vw, 168px); }
 
 /* Projects: a plain list, or a pinned section on large screens */
 .projects ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 48px; }
+.projects img { filter: grayscale(1); }
 .projects li img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 16px; }
 .projects h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 6px; }
 .projects p { font-size: 16px; }
@@ -104,35 +103,32 @@ section { padding-top: clamp(88px, 12vw, 168px); }
   .projects li img { display: none; }
   .projects li { cursor: pointer; }
   .projects .active { cursor: auto; }
-  .projects h3 { margin: 0; padding-block: 5px; color: var(--muted); transition: color .25s; }
-  .projects .active h3, .projects li:hover h3 { color: var(--bright); }
+  .projects h3 { margin: 0; padding-block: 5px; color: var(--muted); }
+  .projects .active h3 { color: var(--bright); }
   .details { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .4s var(--ease), opacity .3s, visibility .4s; }
   .details > div { overflow: hidden; }
   .active .details { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
   .actions { padding-bottom: 12px; }
   .preview { display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--raised); }
-  .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.03; transition: opacity .4s, scale .7s var(--ease); }
+  .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.03; transition: opacity .4s, scale .7s var(--ease), filter .45s; }
   .preview .active { opacity: 1; scale: 1; }
 }
 
 /* GitHub and LeetCode */
-.activity { --accent: var(--work); }
-#leetcode { --accent: var(--study); }
 .year-view { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 48px; align-items: end; }
-.total strong { display: block; color: var(--accent); font-size: clamp(56px, 8vw, 120px); font-stretch: 118%; font-weight: 600; line-height: 1; letter-spacing: -.025em; margin-bottom: 8px; }
+.total strong { display: block; color: var(--bright); font-size: clamp(56px, 8vw, 120px); font-stretch: 118%; font-weight: 600; line-height: 1; letter-spacing: -.025em; margin-bottom: 8px; }
 .year-view dl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; }
 .year-view dt { color: var(--muted); font-size: 16px; }
 .year-view dd { color: var(--bright); font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; }
 .calendar, .legend { grid-column: 1 / -1; }
 .calendar { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-auto-columns: minmax(0, 1fr); }
 .calendar i { aspect-ratio: 1; padding: 8%; background: var(--raised) content-box; }
-.calendar [data-level='1'] { background-color: color-mix(in oklab, var(--accent) 32%, var(--raised)); }
-.calendar [data-level='2'] { background-color: color-mix(in oklab, var(--accent) 54%, var(--raised)); }
-.calendar [data-level='3'] { background-color: color-mix(in oklab, var(--accent) 77%, var(--raised)); }
-.calendar [data-level='4'] { background-color: var(--accent); }
-.calendar i:hover { background-color: var(--bright); }
+.calendar [data-level='1'] { background-color: color-mix(in oklab, var(--bright) 32%, var(--raised)); }
+.calendar [data-level='2'] { background-color: color-mix(in oklab, var(--bright) 54%, var(--raised)); }
+.calendar [data-level='3'] { background-color: color-mix(in oklab, var(--bright) 77%, var(--raised)); }
+.calendar [data-level='4'] { background-color: var(--bright); }
 .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: -16px; color: var(--muted); font-size: 16px; }
-.profile { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.profile { color: var(--bright); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Education */
 .schools { display: grid; grid-template-columns: 6fr 4fr 4fr; gap: 40px 48px; }
@@ -143,11 +139,39 @@ section { padding-top: clamp(88px, 12vw, 168px); }
 
 /* Footer */
 footer { padding-block: clamp(104px, 14vw, 200px) 48px; }
-.email { display: inline-block; color: var(--bright); font-size: clamp(24px, 6.1vw, 92px); font-stretch: 118%; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; transition: color .2s; }
-.email:hover { color: var(--work); }
+.email { display: inline-block; color: var(--bright); font-size: clamp(24px, 6.1vw, 92px); font-stretch: 118%; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
 footer p { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
 footer p a { padding-block: 8px; color: var(--muted); }
-footer p a:hover { color: var(--bright); }
+
+/* Colour: the page is grey, and whatever the mouse is over fills with colour.
+   It arrives in .2s and fades in .45s. Touch screens stay grey. */
+#github { --hue: #39d353; }
+#leetcode { --hue: #ffa116; }
+
+@media screen and (hover: hover) {
+  a, h1 span, h3, .post, .grade, .total strong, .label strong, .date { transition: color .45s, background-color .45s, box-shadow .45s; }
+  .calendar i { transition: background-color .45s; }
+  .bar { transition: background-size .45s var(--ease); }
+  .projects li img { transition: filter .45s; }
+
+  h1 span:hover, .job:hover :is(h3, .post) { color: var(--orange); }
+  .schools article:hover :is(h3, .grade) { color: var(--blue); }
+  .projects li:hover h3, .projects h3:has(:focus-visible) { color: var(--hue); }
+  .projects li:hover img, .preview:hover img { filter: none; }
+  :is(.top nav, .actions, .legend, .activity p, footer) a:is(:hover, :focus-visible) { color: var(--orange); }
+  a.button:is(:hover, :focus-visible) { background-color: var(--orange); box-shadow: none; color: var(--bg); }
+
+  .timeline a:is(:hover, :focus-visible) .bar { background-size: 100% 100%; }
+  .timeline a:is(:hover, :focus-visible) .ongoing::after { background: var(--hue); }
+  .timeline a:is(:hover, :focus-visible) :is(strong, .date) { color: var(--bright); }
+
+  .year-view:hover .total strong { color: var(--hue); }
+  .year-view:hover .calendar { --bright: var(--hue); }
+  .calendar i:hover { outline: 2px solid #fff; }
+
+  :is(a, h1 span, .calendar i):is(:hover, :focus-visible), .timeline a:is(:hover, :focus-visible) *,
+  :is(.job, .schools article, .projects li, .year-view):hover :is(h3, .post, .grade, strong, i, img) { transition-duration: .2s; }
+}
 
 @media (max-width: 860px) {
   .intro { grid-template-columns: 1fr; gap: 16px; }
@@ -180,7 +204,7 @@ footer p a:hover { color: var(--bright); }
 }
 
 @media print {
-  :root { color-scheme: light; --bg: #fff; --line: #bbb; --text: #222; --bright: #000; --muted: #444; --work: #8a4a12; --study: #3145a0; }
+  :root { color-scheme: light; --bg: #fff; --line: #bbb; --text: #222; --bright: #000; --muted: #444; --work: #000; --study: #666; }
   .top, .resume, .timeline, .activity { display: none; }
   h1 { font-size: 40pt; }
   section { padding-top: 28pt; }
